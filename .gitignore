@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+*.swp
+
+# PlatformIO
+Firmware/.pio/
+Firmware/.vscode/
+Firmware/lib/README.txt
+
+# OpenSCAD cache
+CAD/*.csg
+CAD/*.deps
+CAD/*.echo
+
+# Antigravity AI
+.agents/
+.gemini/
