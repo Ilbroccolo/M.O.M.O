@@ -1,57 +1,72 @@
-# M.O.M.O. (My Own Mac O) 🤖🍎
+<div align="center">
+  <img src="assets/banner.png" alt="M.O.M.O. Banner" width="800">
+  <h1>M.O.M.O. (My Own Mac O) 🤖🍎</h1>
+  <p><b>Uno smart companion interattivo da scrivania con design minimale ed elegante.</b></p>
 
-Benvenuti nel repository ufficiale del progetto **M.O.M.O.**!
-M.O.M.O. è uno smart companion interattivo da scrivania basato su ESP32-S3, con un'estetica ispirata al design iconico di Apple (linee pulite, alluminio e vetro, display edge-to-edge).
-
----
-
-## 📁 Struttura del Progetto
-
-Il progetto è suddiviso in due aree principali:
-
-* **`/CAD`**: Contiene tutti i file di progettazione 3D (realizzati in OpenSCAD) per la scocca di M.O.M.O.
-  * Il file principale per visualizzare e renderizzare l'intero robot è `momo_enclosure.scad`.
-  * Il design include una corona digitale laterale, schermo edge-to-edge e una base elegante.
-* **`/Firmware`**: Contiene il codice sorgente (PlatformIO/C++) che gira sul microcontrollore ESP32-S3.
-  * Gestisce il display touch capacitivo, l'interfaccia utente (UI), i pulsanti/encoder e l'audio.
+  ![ESP32-S3](https://img.shields.io/badge/Microcontrollore-ESP32--S3-orange?style=flat-square)
+  ![C++](https://img.shields.io/badge/Linguaggio-C++-blue?style=flat-square)
+  ![OpenSCAD](https://img.shields.io/badge/CAD-OpenSCAD-yellow?style=flat-square)
+  ![PlatformIO](https://img.shields.io/badge/IDE-PlatformIO-lightgrey?style=flat-square)
+</div>
 
 ---
 
-## 🛒 Bill of Materials (Lista della Spesa Hardware)
+## 🌟 Cos'è M.O.M.O.?
+M.O.M.O. è un piccolo robot da scrivania open-source con uno schermo touch edge-to-edge. Nato per essere un assistente visivo e vocale elegante, si ispira al design iconico dei prodotti Apple: linee pulite, nessun tasto inutile e un'interazione fluida tramite un'unica corona digitale laterale.
 
-Per costruire M.O.M.O. hai bisogno dei seguenti componenti hardware. Molti di questi possono essere trovati su AliExpress a prezzi molto accessibili:
+*(Inserisci qui nella cartella `assets/` una gif animata `demo.gif` del robot in azione e de-commenta la riga sotto)*
+<!-- <img src="assets/demo.gif" alt="M.O.M.O. Demo" width="400"> -->
 
-### 1. Cuore del Sistema (Microcontrollore + Display)
-* **Pezzo:** Display Sunton ESP32-S3 da 4.3" Capacitivo IPS.
-* **Codice / Sigla esatta:** `ESP32-8048S043C` (la "C" indica Touch Capacitivo).
-* **Descrizione:** È il pezzo più importante. La scheda gialla ha integrato sia lo schermo IPS da 4.3 pollici ad alta risoluzione, sia il chip ESP32-S3 con Wi-Fi e Bluetooth.
-
-### 2. Audio (Voce e Orecchie)
-* **Microfono:** Modulo `INMP441 I2S`. Un piccolo modulo rotondo omnidirezionale per catturare la voce.
-* **Amplificatore Audio:** Modulo `MAX98357A I2S 3W`. Necessario per amplificare il suono in uscita dall'ESP32.
-* **Altoparlante (Speaker):** Micro Speaker da `1W 8 Ohm`. (Misure ideali: quadrati o rettangolari compatti, es. 15x15mm o 15x10mm, spessore massimo ~4mm).
-
-### 3. Alimentazione e Controllo
-* **Batteria LiPo:** Batteria ricaricabile da 3.7V.
-  * **Sigla raccomandata:** `504050` (Spessore: 5mm, Larghezza: 40mm, Lunghezza: 50mm). **Attenzione:** non superare i 5mm di spessore per non avere problemi di spazio nel case!
-* **Interruttore Accensione:** Mini Slide Switch `SS12D00` (Modello a foro passante / THT con 3 pin standard). Serve per tagliare fisicamente la corrente dalla batteria.
-* **Rotellina (Encoder):** Mouse Scroll Wheel Encoder (diametro 9mm) o un Rotary Encoder super compatto.
+### ✨ Funzionalità Principali
+- **Schermo Edge-to-Edge:** Interfaccia touch vibrante su display IPS da 4.3".
+- **Comandi Vocali:** Microfono I2S integrato per interazioni naturali.
+- **Audio di Qualità:** Amplificatore digitale per feedback sonori.
+- **Corona Digitale:** Rotellina di scorrimento laterale per il controllo del volume e dei menu.
 
 ---
 
-## 🛠️ Come Contribuire e Utilizzare il Progetto
+## 📂 Struttura del Repository
 
-### Modifiche al CAD (Modello 3D)
-1. Installa [OpenSCAD](https://openscad.org/).
-2. Apri il file `/CAD/momo_enclosure.scad`.
-3. Esporta in formato `.stl` per la stampa 3D le singole componenti (commentando/decommentando le parti nel codice).
-
-### Modifiche al Firmware (Codice)
-1. Installa VSCode e l'estensione **PlatformIO**.
-2. Apri la cartella `/Firmware` con PlatformIO.
-3. Collega lo schermo Sunton ESP32 al PC tramite cavetto USB-C.
-4. Compila (Build) e carica (Upload) il codice.
+- 📁 **`assets/`**: Immagini, loghi e GIF animate per la documentazione.
+- 📁 **`CAD/`**: I file di progettazione 3D (OpenSCAD).
+  - `src/`: I file sorgente (da modificare).
+  - `stl/`: I file esportati e pronti per la stampa 3D.
+- 📁 **`docs/`**: Guide dettagliate per il montaggio e i cablaggi.
+- 📁 **`Firmware/`**: Il codice sorgente PlatformIO in C++ che anima l'ESP32.
 
 ---
 
-*Progetto ideato e realizzato in collaborazione con Antigravity (AI).*
+## 🛒 Hardware & Bill of Materials (BOM)
+
+Tutti i componenti necessari sono facilmente reperibili su AliExpress.
+
+| Componente | Specifiche / Modello Consigliato | Note Aggiuntive |
+| :--- | :--- | :--- |
+| **Display + Cervello** | `ESP32-8048S043C` (Sunton 4.3" IPS) | Assicurati che abbia il Touch Capacitivo ("C"). |
+| **Microfono** | `INMP441` (Modulo I2S) | Modulo rotondo omnidirezionale. |
+| **Amplificatore Audio** | `MAX98357A` (I2S 3W Class D) | Amplificatore essenziale per lo speaker. |
+| **Altoparlante** | Micro Speaker `1W 8 Ohm` (15x15mm) | Formato ultra-compatto. |
+| **Batteria LiPo** | `504050` (3.7V, ~1000mAh) | Spessore max: 5mm. Dimensione: 50x40mm. |
+| **Interruttore Accensione**| `SS12D00` (Mini Slide Switch SPDT) | Modello a foro passante (THT), 3 pin lunghi. |
+| **Corona (Rotella)** | Mouse Scroll Wheel Encoder (9mm) | Per l'interazione meccanica laterale. |
+
+---
+
+## 🛠️ Come Iniziare (Quick Start)
+
+### 1. Stampa 3D
+Tutti i file `.stl` pronti da mandare allo slicer (Cura, PrusaSlicer) si trovano in `CAD/stl/`.
+Consigliamo di stampare la scocca principale in PLA Matte o PETG per una finitura elegante.
+
+### 2. Assemblaggio e Saldature
+Per collegare tutti i fili in maniera corretta, segui scrupolosamente le nostre guide testuali e fotografiche:
+👉 **[Leggi la Guida al Montaggio e ai Cablaggi](docs/WIRING.md)**
+
+### 3. Installazione Firmware
+1. Installa [VSCode](https://code.visualstudio.com/) e l'estensione **PlatformIO**.
+2. Apri la cartella `Firmware/`.
+3. Collega lo schermo Sunton al PC tramite USB-C.
+4. Clicca su **Upload** per caricare il codice!
+
+---
+*Progetto realizzato da Joseph Zucchelli con la collaborazione di Antigravity.*
